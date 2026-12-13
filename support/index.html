@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support — NanuFox: Armenian for Kids</title>
-  <meta name="description" content="Help and contact for NanuFox: Armenian for Kids, an Eastern Armenian reading app for ages 6–8.">
+  <title data-i18n="supportTitle">Support — NanuFox: Armenian for Kids</title>
+  <meta name="description" data-i18n-attr="content:supportDescription" content="Help and contact for NanuFox: Armenian for Kids, an Eastern Armenian reading app for ages 6–8.">
   <meta name="theme-color" content="#FFFCF6">
   <link rel="canonical" href="https://nanufox.am/support/">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -16,18 +16,23 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Noto+Serif+Armenian:wght@700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&family=Noto+Sans+Armenian:wght@400;700&display=swap">
 
   <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
 </head>
 <body>
   <div class="page">
 
     <header class="site-header">
-      <a class="brand" href="/" aria-label="NanuFox — home">
+      <a class="brand" href="/" aria-label="NanuFox — home" data-i18n-attr="aria-label:brandHome">
         <span class="brand__badge"><img src="/assets/nanu_idle.png" alt="" width="40" height="40"></span>
-        <span class="brand__name">NanuFox</span>
+        <span class="brand__name" lang="en">NanuFox</span>
       </a>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:langGroup">
+        <button type="button" class="lang-switch__btn" data-lang="hy" lang="hy" aria-pressed="false">Հայերեն</button>
+        <button type="button" class="lang-switch__btn" data-lang="en" lang="en" aria-pressed="true">English</button>
+      </div>
     </header>
 
-    <main class="legal">
+    <main class="legal" lang="en" data-lang-block="en">
       <h1>Support</h1>
       <p>
         Questions, problems or ideas about NanuFox? Write to us at
@@ -48,11 +53,33 @@
       </p>
     </main>
 
+    <main class="legal" lang="hy" data-lang-block="hy" hidden>
+      <h1>Աջակցություն</h1>
+      <p>
+        NanuFox-ի վերաբերյալ հարցեր, խնդիրներ կամ գաղափարներ ունե՞ք։ Գրեք մեզ՝
+        <a href="mailto:apps@nanu.am">apps@nanu.am</a>։
+      </p>
+      <p>Եթե ինչ-որ բան չի աշխատում, մեզ կօգնի, եթե նշեք՝</p>
+      <ul>
+        <li>ձեր սարքը (օրինակ՝ iPhone 13 կամ Pixel 7) և դրա iOS-ի կամ Android-ի տարբերակը,</li>
+        <li>հավելվածի տարբերակը, եթե կարող եք գտնել այն,</li>
+        <li>որ տառի կամ վարժության վրա էիք, և ինչ տեղի ունեցավ։</li>
+      </ul>
+      <p>
+        Հավելվածում հաշիվներ չկան, ուստի մենք չենք կարող տեսնել ձեր երեխայի առաջընթացը։
+        Խնդրում ենք խնդիրը նկարագրել ձեր նամակում։
+      </p>
+      <p>
+        Իմանալու համար, թե ինչ է պահում և ուղարկում հավելվածը, կարդացեք մեր
+        <a href="/privacy/">Գաղտնիության քաղաքականությունը</a>։
+      </p>
+    </main>
+
     <footer class="site-footer">
-      <nav class="footer__nav" aria-label="Site">
-        <a href="/">Home</a>
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="/support/" aria-current="page">Support</a>
+      <nav class="footer__nav" aria-label="Site" data-i18n-attr="aria-label:footerNav">
+        <a href="/" data-i18n="footerHome">Home</a>
+        <a href="/privacy/" data-i18n="footerPrivacy">Privacy Policy</a>
+        <a href="/support/" aria-current="page" data-i18n="footerSupport">Support</a>
       </nav>
     </footer>
 

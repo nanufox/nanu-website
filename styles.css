@@ -363,6 +363,13 @@ h1, h2, p, ul, figure { margin: 0; }
   margin: 36px 0 10px;
 }
 
+:lang(hy) .legal h1,
+:lang(hy) .legal h2 {
+  font-family: var(--font-serif-hy);
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
 .legal p,
 .legal ul { margin: 0 0 14px; }
 .legal ul { padding-left: 1.25em; }

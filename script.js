@@ -1,4 +1,4 @@
-/* NanuFox — landing page: language switch (EN / HY) and Instagram link. */
+/* NanuFox — all pages: language switch (EN / HY) and Instagram link. */
 (function () {
   'use strict';
 
@@ -9,8 +9,13 @@
 
   var COPY = {
     en: {
-      title: 'NanuFox: Armenian for Kids',
-      description: 'NanuFox — an Eastern Armenian reading app for ages 6–8.',
+      homeTitle: 'NanuFox: Armenian for Kids',
+      homeDescription: 'NanuFox — an Eastern Armenian reading app for ages 6–8.',
+      privacyTitle: 'Privacy Policy — NanuFox: Armenian for Kids',
+      privacyDescription: 'Privacy Policy for NanuFox: Armenian for Kids, an Eastern Armenian reading app for ages 6–8.',
+      supportTitle: 'Support — NanuFox: Armenian for Kids',
+      supportDescription: 'Help and contact for NanuFox: Armenian for Kids, an Eastern Armenian reading app for ages 6–8.',
+      brandHome: 'NanuFox — home',
       langGroup: 'Language',
       heroTitle: 'First steps in Armenian reading.',
       heroButton: 'See the app ↓',
@@ -21,6 +26,7 @@
       footerLink: 'Follow Nanu on Instagram ↗',
       footerStatus: 'In development for iOS and Android',
       footerNav: 'Site',
+      footerHome: 'Home',
       footerPrivacy: 'Privacy Policy',
       footerSupport: 'Support',
       altWrite: 'App screen: tracing the Armenian letter Ա',
@@ -29,8 +35,13 @@
       altHear: 'App screen: listening for the sound and choosing a picture'
     },
     hy: {
-      title: 'NanuFox: Armenian for Kids',
-      description: 'NanuFox — արևելահայերեն կարդալու հավելված 6–8 տարեկանների համար։',
+      homeTitle: 'NanuFox: Armenian for Kids',
+      homeDescription: 'NanuFox — արևելահայերեն կարդալու հավելված 6–8 տարեկանների համար։',
+      privacyTitle: 'Գաղտնիության քաղաքականություն — NanuFox: Armenian for Kids',
+      privacyDescription: 'NanuFox: Armenian for Kids հավելվածի գաղտնիության քաղաքականությունը։ Արևելահայերեն կարդալու հավելված 6–8 տարեկանների համար։',
+      supportTitle: 'Աջակցություն — NanuFox: Armenian for Kids',
+      supportDescription: 'NanuFox: Armenian for Kids հավելվածի աջակցություն և կապ։ Արևելահայերեն կարդալու հավելված 6–8 տարեկանների համար։',
+      brandHome: 'NanuFox — գլխավոր էջ',
       langGroup: 'Լեզու',
       heroTitle: 'Հայերեն կարդալու առաջին քայլերը։',
       heroButton: 'Տե՛ս հավելվածը ↓',
@@ -41,6 +52,7 @@
       footerLink: 'Հետևի՛ր Նանուին Instagram-ում ↗',
       footerStatus: 'Հավելվածը մշակվում է iOS-ի և Android-ի համար։',
       footerNav: 'Կայք',
+      footerHome: 'Գլխավոր',
       footerPrivacy: 'Գաղտնիության քաղաքականություն',
       footerSupport: 'Աջակցություն',
       altWrite: 'Հավելվածի էկրան՝ Ա տառի գրում',
@@ -70,9 +82,11 @@
     if (!copy) return;
 
     document.documentElement.lang = lang;
-    document.title = copy.title;
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', copy.description);
+
+    // Pages with a whole text per language (privacy, support): show only the chosen one.
+    document.querySelectorAll('[data-lang-block]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-lang-block') !== lang;
+    });
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var text = copy[el.getAttribute('data-i18n')];
