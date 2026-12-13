@@ -1,4 +1,4 @@
-/* Nanu's Letters — landing page: language switch (EN / HY) and Instagram link. */
+/* NanuFox — landing page: language switch (EN / HY) and Instagram link. */
 (function () {
   'use strict';
 
@@ -9,8 +9,8 @@
 
   var COPY = {
     en: {
-      title: 'Nanu’s Letters',
-      description: 'Nanu’s Letters — an Eastern Armenian reading app for ages 6–8.',
+      title: 'NanuFox: Armenian for Kids',
+      description: 'NanuFox — an Eastern Armenian reading app for ages 6–8.',
       langGroup: 'Language',
       heroTitle: 'First steps in Armenian reading.',
       heroButton: 'See the app ↓',
@@ -29,8 +29,8 @@
       altHear: 'App screen: listening for the sound and choosing a picture'
     },
     hy: {
-      title: 'Nanu’s Letters',
-      description: 'Nanu’s Letters — արևելահայերեն կարդալու հավելված 6–8 տարեկանների համար։',
+      title: 'NanuFox: Armenian for Kids',
+      description: 'NanuFox — արևելահայերեն կարդալու հավելված 6–8 տարեկանների համար։',
       langGroup: 'Լեզու',
       heroTitle: 'Հայերեն կարդալու առաջին քայլերը։',
       heroButton: 'Տե՛ս հավելվածը ↓',
