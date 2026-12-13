@@ -68,6 +68,9 @@ h1, h2, p, ul, figure { margin: 0; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  /* Same height with or without the language switch (privacy/support pages
+     have none), so moving between pages doesn't shift the content. */
+  min-height: var(--header-h);
   padding: 18px 0;
   border-bottom: 1px solid var(--pale-sand);
   position: sticky;
@@ -318,6 +321,88 @@ h1, h2, p, ul, figure { margin: 0; }
   color: var(--gray-brown);
   font-size: 0.875rem;
 }
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+.site-footer > .footer__nav:first-child { margin-top: 0; }
+.footer__nav a {
+  color: var(--gray-brown);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 6px 0;            /* taller tap target */
+}
+.footer__nav a:hover { color: var(--espresso); text-decoration: underline; }
+.footer__nav a[aria-current="page"] { color: var(--burnt-orange); }
+
+/* ---------- Legal pages (privacy, support) ---------- */
+
+.legal {
+  max-width: 720px;
+  padding: 40px 0 48px;
+}
+
+.legal h1 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
+.legal h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  margin: 36px 0 10px;
+}
+
+.legal p,
+.legal ul { margin: 0 0 14px; }
+.legal ul { padding-left: 1.25em; }
+.legal li + li { margin-top: 4px; }
+
+.legal a {
+  color: var(--burnt-orange);
+  font-weight: 700;
+}
+
+.legal__meta {
+  color: var(--gray-brown);
+  font-size: 0.875rem;
+}
+
+.legal__table {
+  overflow-x: auto;
+  margin: 6px 0 14px;
+  border: 1px solid var(--pale-sand);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.legal th,
+.legal td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--pale-sand);
+}
+.legal tr:last-child td { border-bottom: 0; }
+.legal th {
+  background: var(--soft-yellow);
+  font-weight: 800;
+}
+.legal td:first-child { font-weight: 700; width: 38%; }
 
 /* ---------- Mobile ---------- */
 
